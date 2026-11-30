@@ -152,9 +152,7 @@ export class Arusab extends Basura {
   }
 
   generate_URL(url, depth = 0) {
-    this.rand.pick(url.protocol, [
-      'http:', 'https:', 'ftp:',
-    ], 'URL proto');
+    this.rand.pick(url.protocol, ['http:', 'https:', 'ftp:'], 'URL proto');
     const m = url.hostname.split('.');
     const tld = m[m.length - 1];
     const tu = m.slice(0, -1).join('.');
@@ -451,7 +449,9 @@ export class Arusab extends Basura {
   static {
     // In the future, use JS decorators.
     this.annotations.forEach(([nm, ...dex]) => decorateMethod(
-      dex, Arusab.prototype, `generate_${nm}`
+      dex,
+      Arusab.prototype,
+      `generate_${nm}`
     ));
   }
 }

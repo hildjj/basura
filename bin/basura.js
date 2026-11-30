@@ -49,7 +49,10 @@ const opts = program
   .usage('[options]')
   .description('Generate a random JavaScript object')
   .option(
-    '-a, --arrayLength <number>', 'Maximum array/object size', myParseInt, 10
+    '-a, --arrayLength <number>',
+    'Maximum array/object size',
+    myParseInt,
+    10
   )
   .option('-b, --noBoxed', 'Do not generate boxed types, like String.')
   .option('-c, --cborSafe', 'Do not generate types that break CBOR.')
@@ -73,7 +76,10 @@ const opts = program
   .option('--jsonSafe', 'Do not generate types that break JSON.')
   .option('-o, --output <file>', 'File to output.')
   .option(
-    '-s, --stringLength <number>', 'Maximum string length.', myParseInt, 20
+    '-s, --stringLength <number>',
+    'Maximum string length.',
+    myParseInt,
+    20
   )
   .option('--scripts <names>', 'Generate strings only with these scripts (comma-separated).  Can be specified multiple times.', myParseArray)
   .option('-t, --type <type>', 'Generate this specific type.')
@@ -156,7 +162,7 @@ function main() {
     if (opts.output !== '-') {
       out = fs.createWriteStream(opts.output);
     }
-    if (!opts.json) {
+    if (!opts.json && !opts.cbor) {
       out.write('export default ');
     }
   }

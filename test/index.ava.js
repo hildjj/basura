@@ -19,9 +19,7 @@ test.beforeEach(t => {
     fakeSymbols: true,
     output: true,
   });
-  t.context = {
-    a, b, g, o,
-  };
+  t.context = {a, b, g, o};
 });
 
 test.afterEach(t => {

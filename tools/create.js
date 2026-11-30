@@ -95,10 +95,12 @@ function idna() {
             // Version mismatch between codepoints database and IANA table
             // means some scripts won't have any characters
             scripts[cp.script].count++;
-            trie.set(i,
+            trie.set(
+              i,
               properties[Property] |
               (scripts[cp.script].num << scriptShift) |
-              (categories[cp.category] << categoryShift));
+              (categories[cp.category] << categoryShift)
+            );
           }
         }
         resolve(trie);
