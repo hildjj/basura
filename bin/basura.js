@@ -162,7 +162,7 @@ function main() {
     if (opts.output !== '-') {
       out = fs.createWriteStream(opts.output);
     }
-    if (!opts.json) {
+    if (!opts.json && !opts.cbor) {
       out.write('export default ');
     }
   }
